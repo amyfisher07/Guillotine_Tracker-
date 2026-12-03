@@ -1,0 +1,15 @@
+{
+  "ntfy_topic": "guillotine-watch-8784ef87d1",
+  "max_price": 30,
+  "listings": [
+    {"store": "Miniature Market", "url": "https://www.miniaturemarket.com/Guillotine-2026-Edition/AVHG3180"},
+    {"store": "Noble Knight Games", "url": "https://www.nobleknight.com/P/2148512537/Guillotine"},
+    {"store": "Twenty Sided Store", "url": "https://twentysidedstore.com/products/guillotine", "skip_variant": "2011"},
+    {"store": "The Game Ogre", "url": "https://shop.thegameogre.com/products/guillotine-2026"},
+    {"store": "Boardlandia", "url": "https://www.slickmimics.com/products/guillotine-2026-refresh"},
+    {"store": "Games King", "url": "https://gameskingstore.com/products/guillotine-2026-edition"},
+    {"store": "Deals N Dragons", "url": "https://dealsndragons.com/products/guillotine-2026-edition"},
+    {"store": "Meeples and Beyond", "url": "https://meeplesandbeyond.com/products/guillotine-2026-edition"},
+    {"store": "Geeky Villain", "url": "https://www.geekyvillain.com/products/guillotine-2026-edition"}
+  ]
+}

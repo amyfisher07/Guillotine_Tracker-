@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7a1f2b">
+<title>Guillotine Watch</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+body{margin:0;font:16px/1.45 system-ui,sans-serif;background:#f7f3ec;color:#222}
+header{background:#7a1f2b;color:#fff;padding:calc(env(safe-area-inset-top) + 18px) 18px 18px}
+h1{margin:0;font-size:22px}header p{margin:6px 0 0}
+main{padding:14px;max-width:600px;margin:auto}
+h2{font-size:15px;margin:22px 0 8px}
+.card{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:13px 14px;margin-bottom:8px;color:inherit;text-decoration:none}
+.tag{font-size:13px;font-weight:600;border-radius:99px;padding:4px 10px;white-space:nowrap;background:#eee}
+.in .tag{background:#1f7a45;color:#fff}.in{outline:2px solid #1f7a45}
+small{color:#666;display:block}
+button{font:inherit;padding:10px 14px;border-radius:10px;border:0;background:#7a1f2b;color:#fff}
+code{word-break:break-all}
+</style></head><body>
+<header><h1>Guillotine Watch</h1><p id="summary">Loading…</p></header>
+<main>
+<div id="list"></div>
+<h2>Get alerts on this phone</h2>
+<div class="card"><div>1. Install the free <b>ntfy</b> app.<br>2. Tap +, then subscribe to:<br><code id="topic"></code></div><button id="copy">Copy</button></div>
+<h2>Check these by hand</h2>
+<small>Not checked automatically. No alerts for these.</small>
+<div id="manual"></div>
+<h2>Call around</h2>
+<small>Ask for the 2026 Guillotine card game, UPC 5010996410917. Stock not confirmed.</small>
+<a class="card" href="tel:+19708796830"><div>Off the Beaten Path<small>68 9th St, Steamboat Springs</small></div><span class="tag">Call</span></a>
+<a class="card" href="tel:+13033214304"><div>The Wizard's Chest<small>451 Broadway, Denver</small></div><span class="tag">Call</span></a>
+<a class="card" href="tel:+13032159060"><div>Barnes &amp; Noble West Village<small>14347 W Colfax Ave, Lakewood</small></div><span class="tag">Call</span></a>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+function card(href, title, sub, tag, cls){
+  const a = document.createElement('a'); a.className = 'card ' + (cls||''); a.href = href; a.target = '_blank'; a.rel = 'noopener';
+  const d = document.createElement('div'); d.textContent = title;
+  const s = document.createElement('small'); s.textContent = sub; d.append(s);
+  const t = document.createElement('span'); t.className = 'tag'; t.textContent = tag;
+  a.append(d, t); return a;
+}
+[['Target','https://www.target.com/s?searchTerm=guillotine+card+game','Check price: one reseller listed $146.95'],
+ ['Walmart','https://www.walmart.com/search?q=guillotine+card+game','Online and pickup'],
+ ['Amazon','https://www.amazon.com/s?k=guillotine+card+game+hasbro','Check who the seller is'],
+ ['Barnes & Noble','https://www.barnesandnoble.com/s/guillotine+card+game','Online and in store']
+].forEach(([n,u,s]) => $('manual').append(card(u,n,s,'Search')));
+async function json(url){ const r = await fetch(url + '?t=' + Date.now(), {cache:'no-store'}); if(!r.ok) throw 0; return r.json(); }
+async function load(){
+  // Read live results from the repository; the published page copy does not update on its own.
+  const user = location.hostname.endsWith('.github.io') && location.hostname.split('.')[0];
+  const repo = location.pathname.split('/')[1];
+  let data;
+  try { data = await json(user ? `https://raw.githubusercontent.com/${user}/${repo}/main/status.json` : 'status.json'); }
+  catch { $('summary').textContent = 'No results yet. Check back after the first run.'; return; }
+  const order = {in:0, out:1, unknown:2};
+  const label = {in:'In stock', out:'Sold out', unknown:"Couldn't read"};
+  data.results.sort((a,b) => order[a.status] - order[b.status]);
+  $('list').replaceChildren(...data.results.map(r =>
+    card(r.url, r.store, r.price ? '$' + r.price.toFixed(2) + ' before shipping' : 'Tap to view', label[r.status], r.status)));
+  const n = data.results.filter(r => r.status === 'in').length;
+  $('summary').textContent = (n ? `${n} shop(s) show it in stock.` : 'Nothing in stock right now.') +
+    ' Last checked ' + new Date(data.checked).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}) + '.';
+}
+json('config.json').then(c => { $('topic').textContent = c.ntfy_topic; });
+$('copy').onclick = () => navigator.clipboard.writeText($('topic').textContent).then(() => $('copy').textContent = 'Copied');
+load();
+document.addEventListener('visibilitychange', () => { if(!document.hidden) load(); });
+</script>
+</body></html>
