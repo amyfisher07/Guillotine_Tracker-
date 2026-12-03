@@ -1,0 +1,68 @@
+{
+  "checked": "2026-12-03T19:03:20+00:00",
+  "results": [
+    {
+      "store": "Miniature Market",
+      "url": "https://www.miniaturemarket.com/Guillotine-2026-Edition/AVHG3180",
+      "status": "unknown",
+      "price": null,
+      "alerted": false
+    },
+    {
+      "store": "Noble Knight Games",
+      "url": "https://www.nobleknight.com/P/2148512537/Guillotine",
+      "status": "out",
+      "price": 18.49,
+      "alerted": false
+    },
+    {
+      "store": "Twenty Sided Store",
+      "url": "https://twentysidedstore.com/products/guillotine",
+      "status": "out",
+      "price": 16.99,
+      "alerted": false
+    },
+    {
+      "store": "The Game Ogre",
+      "url": "https://shop.thegameogre.com/products/guillotine-2026",
+      "status": "out",
+      "price": 14.99,
+      "alerted": false
+    },
+    {
+      "store": "Boardlandia",
+      "url": "https://www.slickmimics.com/products/guillotine-2026-refresh",
+      "status": "in",
+      "price": 14.99,
+      "alerted": true
+    },
+    {
+      "store": "Games King",
+      "url": "https://gameskingstore.com/products/guillotine-2026-edition",
+      "status": "out",
+      "price": 19.99,
+      "alerted": false
+    },
+    {
+      "store": "Deals N Dragons",
+      "url": "https://dealsndragons.com/products/guillotine-2026-edition",
+      "status": "out",
+      "price": 14.99,
+      "alerted": false
+    },
+    {
+      "store": "Meeples and Beyond",
+      "url": "https://meeplesandbeyond.com/products/guillotine-2026-edition",
+      "status": "out",
+      "price": 14.99,
+      "alerted": false
+    },
+    {
+      "store": "Geeky Villain",
+      "url": "https://www.geekyvillain.com/products/guillotine-2026-edition",
+      "status": "unknown",
+      "price": null,
+      "alerted": false
+    }
+  ]
+}
