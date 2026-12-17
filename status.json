@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-17T08:20:59+00:00",
+  "checked": "2026-12-17T15:21:15+00:00",
   "results": [
     {
       "store": "Miniature Market",
@@ -18,9 +18,9 @@
     {
       "store": "Twenty Sided Store",
       "url": "https://twentysidedstore.com/products/guillotine",
-      "status": "out",
+      "status": "in",
       "price": 19.99,
-      "alerted": false
+      "alerted": true
     },
     {
       "store": "The Game Ogre",
