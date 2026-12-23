@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-23T07:49:10+00:00",
+  "checked": "2026-12-23T15:45:24+00:00",
   "results": [
     {
       "store": "Miniature Market",
@@ -46,8 +46,8 @@
     {
       "store": "Deals N Dragons",
       "url": "https://dealsndragons.com/products/guillotine-2026-edition",
-      "status": "out",
-      "price": 14.99,
+      "status": "unknown",
+      "price": null,
       "alerted": false
     },
     {
